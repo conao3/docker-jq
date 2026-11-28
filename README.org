@@ -1,8 +1,8 @@
 #+author: conao3
 #+date: <2019-01-31 Thu>
 
-#+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-jq: jq meets docker as standalone CLI tool" width="880"></p>
-#+html: <p align="center"><strong>jq meets docker as standalone CLI tool</strong></p>
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-jq: Run jq from a Docker container as a standalone CLI tool" width="880"></p>
+#+html: <p align="center"><strong>Run jq from a Docker container as a standalone CLI tool</strong></p>
 #+html: <p align="center"><a href="https://github.com/conao3/docker-jq/releases"><img src="https://img.shields.io/github/v/tag/conao3/docker-jq" alt="Latest tag"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/docker-jq" alt="License"></a> <a href="https://github.com/conao3/docker-jq/stargazers"><img src="https://img.shields.io/github/stars/conao3/docker-jq?style=flat" alt="GitHub stars"></a></p>
 #+html: <p align="center"><a href="#usage">Usage</a> | <a href="#available-versions">Available Versions</a> | <a href="#contributing">Contributing</a> | <a href="#license">License</a></p>
 #+html: <h1>docker-jq</h1>
