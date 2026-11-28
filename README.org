@@ -1,12 +1,11 @@
 #+author: conao3
 #+date: <2019-01-31 Thu>
 
-[[https://github.com/conao3/docker-jq][https://raw.githubusercontent.com/conao3/files/master/blob/headers/png/docker-jq.png]]
-[[https://github.com/conao3/docker-jq/blob/master/LICENSE][https://img.shields.io/github/license/conao3/docker-jq.svg?style=flat-square]]
-[[https://github.com/conao3/docker-jq/releases][https://img.shields.io/github/tag/conao3/docker-jq.svg?style=flat-square]]
-[[https://github.com/conao3/docker-jq/actions][https://img.shields.io/github/actions/workflow/status/conao3/docker-jq/build.yml?style=flat-square]]
-[[https://twitter.com/conao_3][https://img.shields.io/badge/twitter-@conao__3-blue.svg?logo=twitter&style=flat-square]]
-[[https://conao3-support.slack.com/join/shared_invite/zt-s6tzyo92-PtRMJYAZBfcC7O5~ZQ0JRQ][https://img.shields.io/badge/chat-on_slack-blue.svg?logo=slack&style=flat-square]]
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-jq: jq meets docker as standalone CLI tool" width="880"></p>
+#+html: <p align="center"><strong>jq meets docker as standalone CLI tool</strong></p>
+#+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/docker-jq" alt="License"></a> <a href="https://github.com/conao3/docker-jq/stargazers"><img src="https://img.shields.io/github/stars/conao3/docker-jq?style=flat" alt="GitHub stars"></a></p>
+#+html: <p align="center"><a href="#usage">Usage</a> | <a href="#available-versions">Available Versions</a> | <a href="#contributing">Contributing</a> | <a href="#license">License</a></p>
+#+html: <h1>docker-jq</h1>
 
 * Table of Contents
 - [[#description][Description]]
