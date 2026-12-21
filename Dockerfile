@@ -5,7 +5,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 ARG TARGETARCH=amd64
-ARG JQ_VER=1.6
+ARG JQ_VER=1.8.2
 ARG SOURCE
 ARG JQ_SHA256
 COPY jq-checksums.txt /tmp/jq-checksums.txt

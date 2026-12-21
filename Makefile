@@ -1,5 +1,5 @@
 TAG ?= latest
-JQ_VER ?= 1.6
+JQ_VER ?= 1.8.2
 
 .PHONY: build test push
 
