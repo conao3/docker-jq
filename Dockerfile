@@ -42,4 +42,4 @@ RUN set -eu; \
 FROM debian:trixie-slim
 COPY --from=download /usr/local/bin/jq /usr/local/bin/jq
 ENTRYPOINT ["/usr/local/bin/jq", "-C"]
-CMD [""]
+CMD ["."]
