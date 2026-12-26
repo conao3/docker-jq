@@ -1,0 +1,30 @@
+{
+  "stage": 2,
+  "audit_commit": "88436786c185d920a55f9aa656e6f21d58ed2041",
+  "base": "22e6bd6f343806de57a9f718463fb141b0eb5c00",
+  "counts": {"survived": 1, "disproved": 2, "vetoed": 0},
+  "findings": [
+    {
+      "id": "T1",
+      "verdict": "disproved",
+      "location": ".travis.yml:9",
+      "reason": "Both .version and .missing exit 0, but Travis reports active=false. The active Actions job runs make test, which checks for exactly 100."
+    },
+    {
+      "id": "T2",
+      "verdict": "survived",
+      "location": "tests/smoke.sh:16-22",
+      "reason": "Both sides inherit the same entrypoint. Removing -C violates the documented forced color contract and still passes the entire suite.",
+      "jq_version": "1.8.2",
+      "control": {"stdout_hex": "1b 5b 30 3b 33 39 6d 31 30 30 1b 5b 30 6d 0a", "suite_exit": 0},
+      "without_C": {"stdout_hex": "31 30 30 0a", "suite_exit": 0}
+    },
+    {
+      "id": "D1",
+      "verdict": "disproved",
+      "location": ".github/workflows/ci.yml:29-31",
+      "reason": "The loop matches every pin in order. Future drift is hypothetical. Checksum lookup and CI selection serve separate purposes."
+    }
+  ],
+  "workflow_actions_lock_needed": false
+}
