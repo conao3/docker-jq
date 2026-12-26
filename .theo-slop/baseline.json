@@ -1,0 +1,32 @@
+{
+  "base": "22e6bd6f343806de57a9f718463fb141b0eb5c00",
+  "environment": "Codex Cloud VM, linux/amd64, rootless Docker 29.9.2",
+  "timer": "Bash time, real seconds",
+  "unmodified_checkout": {
+    "command": "make test",
+    "exit": 2,
+    "wall_seconds": 22.787,
+    "failure": "Docker build stopped at the HTTPS download with curl exit 60. No smoke checks ran."
+  },
+  "matrix": {
+    "context": "Temporary copy with ca.pem from the VM /etc/ssl/certs/ca-certificates.crt allowed by .dockerignore and mounted using RUN --mount=type=bind,source=ca.pem,target=/etc/ssl/certs/ca-certificates.crt on the download step. HTTPS verification and SHA-256 checks enabled. Shared apt layer cached.",
+    "command": "make test TAG=ci-$version JQ_VER=$version",
+    "runs": [
+      {"version": "1.3", "wall_seconds": 15.312, "exit": 0},
+      {"version": "1.4", "wall_seconds": 12.003, "exit": 0},
+      {"version": "1.5", "wall_seconds": 11.886, "exit": 0},
+      {"version": "1.6", "wall_seconds": 15.526, "exit": 0},
+      {"version": "1.8.2", "wall_seconds": 14.492, "exit": 0}
+    ]
+  },
+  "flake_check": {
+    "command": "bash tests/smoke.sh conao3/jq:ci-1.8.2 1.8.2",
+    "scope": "Unmodified suite on the default matrix image. Build excluded. VM shared with other audit checks.",
+    "wall_seconds": [11.110, 10.806, 8.346, 9.893, 9.298, 5.457, 9.645, 13.980, 12.171, 11.755],
+    "median_seconds": 10.3495,
+    "runs": 10,
+    "passed": 10,
+    "failed": 0,
+    "flakes_observed": 0
+  }
+}

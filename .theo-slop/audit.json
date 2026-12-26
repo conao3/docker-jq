@@ -1,0 +1,36 @@
+{
+  "base": "22e6bd6f343806de57a9f718463fb141b0eb5c00",
+  "stage": 1,
+  "reviewed": [
+    ".dockerignore", ".github/workflows/actions.lock", ".github/workflows/ci.yml",
+    ".gitignore", ".travis.yml", "Dockerfile", "Makefile", "README.org",
+    "jq-checksums.txt", "tests/smoke.sh"
+  ],
+  "findings": [
+    {
+      "id": "T1",
+      "category": "missing assertion",
+      "location": ".travis.yml:9",
+      "evidence": "Travis checks the pipeline status only. The .missing filter on jq 1.8.2 returned null and status 0.",
+      "verification": "Compare the exit status with a nonexistent field filter. Confirm Travis is active before proposing changes."
+    },
+    {
+      "id": "T2",
+      "category": "coverage gap",
+      "location": "tests/smoke.sh:16-22",
+      "evidence": "Both identity invocations inherit the same entrypoint. With -C removed on jq 1.8.2, the script passed with plain output (31 30 30 0a).",
+      "verification": "Run the suite with an otherwise identical entrypoint that omits -C and inspect stdout for ANSI escapes."
+    },
+    {
+      "id": "D1",
+      "category": "duplicated version list",
+      "location": ".github/workflows/ci.yml:29 and jq-checksums.txt:2-6",
+      "evidence": "The CI loop enumerates the same five pins independently. A new checksum row alone receives no CI coverage.",
+      "verification": "Compare the loop values with the first column of non-comment checksum rows."
+    }
+  ],
+  "no_findings": [
+    "unconditionally passing tests", "redundant wrappers", "comments repeating code",
+    "confirmed dead paths", "fixed sleeps", "runtime bugs"
+  ]
+}

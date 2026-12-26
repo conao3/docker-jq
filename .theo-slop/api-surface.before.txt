@@ -1,0 +1,26 @@
+conao3/docker-jq at 22e6bd6f343806de57a9f718463fb141b0eb5c00
+
+Image
+  conao3/jq:<TAG>, linux/amd64, Debian trixie-slim
+  ENTRYPOINT ["/usr/local/bin/jq", "-C"]
+  CMD ["."]
+  Reads JSON on stdin with docker run -i. Arguments replace CMD.
+  Pass -M to disable forced color. jq supplies filters, options and exit codes.
+
+Build
+  TARGETARCH defaults to amd64. Other architectures are rejected.
+  JQ_VER defaults to 1.8.2 and accepts ASCII letters, digits, dots and hyphens.
+  Official jqlang/jq release assets by version:
+    1.3, 1.4   jq-linux-x86_64
+    1.5, 1.6   jq-linux64
+    others     jq-linux-amd64
+  jq-checksums.txt pins 1.3, 1.4, 1.5, 1.6 and 1.8.2.
+  SOURCE overrides the release URL. Only HTTPS downloads and redirects are allowed.
+  JQ_SHA256 overrides the pin. A custom SOURCE or unlisted version requires
+  an explicit 64-digit hexadecimal SHA-256 digest.
+
+Make
+  TAG=latest and JQ_VER=1.8.2 are overridable defaults.
+  make build (default) builds and tags conao3/jq:TAG for linux/amd64.
+  make test builds and invokes bash tests/smoke.sh IMAGE JQ_VERSION.
+  make push builds and pushes the tagged image.
