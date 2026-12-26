@@ -13,11 +13,11 @@ if [[ $actual != "jq-$version" && $actual != "jq version $version" ]]; then
   exit 1
 fi
 
-# Compare with an explicit identity filter, including jq's color codes.
-expected=$(printf '%s\n' '100' | "${run[@]}" -i "$image" '.')
+# Request color explicitly so a missing -C in the entrypoint fails this check.
+expected=$(printf '%s\n' '100' | "${run[@]}" -i "$image" -C '.')
 actual=$(printf '%s\n' '100' | "${run[@]}" -i "$image")
 if [[ -z $actual || $actual != "$expected" ]]; then
-  printf 'Expected the default command to apply the identity filter\n' >&2
+  printf 'Expected the default command to apply the identity filter with color\n' >&2
   exit 1
 fi
 
