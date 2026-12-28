@@ -1,89 +1,55 @@
 #+author: conao3
-#+date: <2019-01-31 Thu>
 
 #+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-jq: Run jq from a Docker container as a standalone CLI tool" width="880"></p>
 #+html: <p align="center"><strong>Run jq from a Docker container as a standalone CLI tool</strong></p>
 #+html: <p align="center"><a href="https://github.com/conao3/docker-jq/releases"><img src="https://img.shields.io/github/v/tag/conao3/docker-jq" alt="Latest tag"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/docker-jq" alt="License"></a> <a href="https://github.com/conao3/docker-jq/stargazers"><img src="https://img.shields.io/github/stars/conao3/docker-jq?style=flat" alt="GitHub stars"></a></p>
-#+html: <p align="center"><a href="#usage">Usage</a> | <a href="#available-versions">Available Versions</a> | <a href="#contributing">Contributing</a> | <a href="#license">License</a></p>
+#+html: <p align="center"><a href="#usage">Usage</a> | <a href="#available-versions">Available Versions</a> | <a href="#development">Development</a> | <a href="#license">License</a></p>
 #+html: <h1>docker-jq</h1>
 
-* Table of Contents
-- [[#description][Description]]
-- [[#requirements][Requirements]]
-- [[#usage][Usage]]
-- [[#available-versions][Available Versions]]
-- [[#build-and-test][Build and Test]]
-- [[#contributing][Contributing]]
-- [[#license][License]]
-
-* Description
-A containerized version of [[https://github.com/jqlang/jq][jq]], the lightweight and flexible command-line JSON processor.
-
-This Docker image provides a simple way to run specific versions of jq without installing it directly on your system.
-
-* Requirements
-Docker must be installed on your system.
-
-#+begin_src bash
-  # macOS
-  brew install --cask docker
-
-  # Verify installation
-  docker version
-#+end_src
+Pinning an exact =jq= release across CI jobs and local shells is difficult when host package managers ship different versions. =docker-jq= packages official =jq= amd64 binaries in a multi-stage =debian:trixie-slim= Docker image (=conao3/jq=) verified against =jq-checksums.txt=.
 
 * Usage
-Run jq through Docker:
 
-#+begin_src bash
-  echo '{"version":100}' | docker container run -i --rm conao3/jq:1.6 '.version'
-  # Output: 100
+Pipe JSON into the container and pass any standard =jq= filter expression as arguments:
+
+#+begin_src sh
+echo '{"version":100}' | docker container run -i --rm conao3/jq:1.6 '.version'
 #+end_src
 
-For convenience, create an alias:
+Output:
 
-#+begin_src bash
-  alias jq='docker container run -i --rm conao3/jq:1.6'
-  echo '{"version":100}' | jq '.version'
-  # Output: 100
+#+begin_src text
+100
 #+end_src
+
+Pass =-i= to keep standard input open for piped data, and =--rm= to remove the container after it exits.
 
 * Available Versions
-The local build defaults to jq 1.8.2.
 
-| Version | Local build                         |
-|---------+-------------------------------------|
-| 1.8.2   | Default and recommended             |
-| 1.6     | Historical compatibility            |
-| 1.5     | Historical compatibility            |
-| 1.4     | Legacy                              |
-| 1.3     | Legacy                              |
+Each image tag downloads the corresponding official =jq= amd64 binary and validates its digest against =jq-checksums.txt= during the multi-stage =debian:trixie-slim= build.
 
-* Build and Test
-Build the default image and check jq's version, a JSON filter on standard
-input, and rejection of invalid JSON:
+| Tag     | Description                  |
+|---------+------------------------------|
+| =1.8.2= | Default =jq= release         |
+| =1.6=   | Pinned =jq= 1.6 release      |
+| =1.5=   | Pinned =jq= 1.5 release      |
+| =1.4=   | Pinned =jq= 1.4 release      |
+| =1.3=   | Pinned =jq= 1.3 release      |
 
-#+begin_src bash
-  make test
-  make test JQ_VER=1.6 TAG=1.6
+* Development
+
+Build and test the default image locally:
+
+#+begin_src sh
+make test
 #+end_src
 
-The image uses a Debian slim base and checks the SHA-256 of the official jq
-binary. Builds currently target Linux amd64; Docker must support amd64
-emulation on other architectures. The image entrypoint retains forced color;
-pass =-M= when plain output is needed, for example in scripts.
+Test a specific version and tag override:
 
-To build a custom HTTPS asset or a version absent from =jq-checksums.txt=,
-supply its expected SHA-256 with =--build-arg JQ_SHA256= and, for a custom
-URL, =--build-arg SOURCE=. The asset must be a compatible Linux amd64
-executable.
-
-* Contributing
-Contributions are welcome. Feel free to open issues or submit pull requests.
-
-For discussions, join the [[https://conao3-support.slack.com/join/shared_invite/zt-s6tzyo92-PtRMJYAZBfcC7O5~ZQ0JRQ][Slack community]].
+#+begin_src sh
+make test JQ_VER=1.6 TAG=1.6
+#+end_src
 
 * License
-AGPL-3.0. See [[https://github.com/conao3/docker-jq/blob/master/LICENSE][LICENSE]] for details.
 
-Copyright (c) Naoya Yamashita ([[https://github.com/conao3][conao3]])
+Licensed under the AGPL-3.0 License. See [[file:LICENSE][LICENSE]] for details.
